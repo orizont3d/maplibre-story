@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "four-capitals",
+  "title": { "en": "Four European capitals", "fr": "Quatre capitales européennes" },
+  "lang": ["en", "fr"],
+  "steps": [
+    {
+      "camera": { "center": [2.3522, 48.8566], "zoom": 4 },
+      "duration": 6,
+      "title": "Paris",
+      "text": { "en": "Paris, the capital of France, sits on the Seine.", "fr": "Paris, capitale de la France, est sur la Seine." },
+      "layers": { "geolines": { "visible": false } }
+    },
+    {
+      "camera": { "center": [13.405, 52.52], "zoom": 4.5, "bearing": 15 },
+      "duration": 7,
+      "title": "Berlin",
+      "text": { "en": "Berlin, the capital of Germany, sits on the Spree.", "fr": "Berlin, capitale de l'Allemagne, est sur la Spree." },
+      "layers": { "countries-fill": { "opacity": 0.6 } }
+    },
+    {
+      "camera": { "center": [16.3738, 48.2082], "zoom": 5, "pitch": 30 },
+      "duration": 7,
+      "flight": 3,
+      "title": "Vienna",
+      "text": { "en": "Vienna, the capital of Austria, sits on the Danube.", "fr": "Vienne, capitale de l'Autriche, est sur le Danube." },
+      "layers": { "countries-fill": { "opacity": 1 }, "countries-label": { "visible": false } }
+    },
+    {
+      "camera": { "center": [12.4964, 41.9028], "zoom": 4.5 },
+      "duration": 7,
+      "title": "Rome",
+      "text": { "en": "Rome, the capital of Italy, sits on the Tiber.", "fr": "Rome, capitale de l'Italie, est sur le Tibre." },
+      "layers": { "countries-label": { "visible": true }, "geolines": { "visible": true } },
+      "x-motion": [{ "type": "fade", "layer": "geolines", "property": "line-opacity", "from": 0, "to": 1, "start": 2, "end": 4 }]
+    }
+  ]
+}

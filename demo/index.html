@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Alexa Cristina (MapTheClouds)
+     SPDX-License-Identifier: MIT -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>maplibre-story demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to the story text</a>
+    <header>
+      <h1 id="story-title">maplibre-story</h1>
+      <nav aria-label="Demo mode">
+        <a href="?mode=timed" id="mode-timed">Timed</a>
+        <a href="?mode=scroll" id="mode-scroll">Scroll</a>
+      </nav>
+      <label class="motion"><input type="checkbox" id="reduce" /> Reduce motion</label>
+    </header>
+    <main>
+      <section id="story" class="story" aria-labelledby="story-heading" tabindex="-1">
+        <h2 id="story-heading">Story</h2>
+        <p class="note">A synthetic example: four steps on the MapLibre demo tiles.</p>
+      </section>
+      <div id="map" class="map" role="region" aria-label="Map"></div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

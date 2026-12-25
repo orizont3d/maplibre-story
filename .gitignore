@@ -1,0 +1,6 @@
+node_modules
+dist
+demo/dist
+scene/node_modules
+*.log
+.DS_Store

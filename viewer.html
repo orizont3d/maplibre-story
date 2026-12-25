@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Alexa Cristina (MapTheClouds) -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- A story from its file alone: viewer.html?src=<url of a story.json>&lang=en -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map story</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="./page.css">
+  <style>html, body, #story { margin: 0; height: 100%; } .map-stage { position: absolute; inset: 0; } .story-error { font: 16px/1.5 system-ui, sans-serif; padding: 2rem; max-width: 40rem; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
+</head>
+<body>
+  <main id="story"></main>
+  <script type="module">
+    import { mountStory, resolveText } from "./dist/index.js";
+    const q = new URLSearchParams(location.search);
+    const src = q.get("src");
+    const lang = q.get("lang") || undefined;
+    const root = document.getElementById("story");
+    const fail = (text) => { const p = document.createElement("p"); p.className = "story-error"; p.setAttribute("role", "alert"); p.textContent = text; root.replaceChildren(p); };
+    if (!src) fail("Add the address of your story file: viewer.html?src=my-story.json");
+    else mountStory(root, new URL(src, location.href), { lang })
+      .then(({ story }) => { if (lang) document.documentElement.lang = lang; document.title = `${resolveText(story.title, lang ?? "en", story) ?? "Map story"} \u00b7 Map story`; })
+      .catch(() => fail("This story could not be shown. Check that the file address is right and that the file is a valid story."));
+  </script>
+</body>
+</html>

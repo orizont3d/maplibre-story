@@ -1,0 +1,43 @@
+/* SPDX-FileCopyrightText: 2026 Alexa Cristina (MapTheClouds)
+   SPDX-License-Identifier: MIT */
+:root {
+  color-scheme: light;
+  --ink: #1b1b1b;
+  --muted: #4a4a4a;
+  --line: #d0d0d0;
+  --accent: #1f5fbf;
+  --paper: #ffffff;
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 0.5rem 1rem; border-bottom: 1px solid var(--line); }
+h1 { font-size: 1.1rem; margin: 0; }
+nav { display: flex; gap: 0.75rem; }
+nav a { color: var(--accent); }
+nav a[aria-current='page'] { color: var(--ink); font-weight: 600; text-decoration: none; }
+.motion { margin-left: auto; font-size: 0.9rem; }
+main { display: grid; grid-template-columns: minmax(16rem, 26rem) 1fr; height: calc(100vh - 3rem); }
+.story { overflow-y: auto; padding: 1rem; border-right: 1px solid var(--line); }
+.story h2 { font-size: 1rem; margin: 0 0 0.25rem; }
+.note { color: var(--muted); font-size: 0.875rem; margin: 0 0 1rem; }
+.map { position: relative; min-height: 20rem; }
+.maplibre-story-steps { list-style: none; margin: 0; padding: 0; }
+.maplibre-story-step { padding: 0.75rem 1rem; margin: 0 0 0.75rem; border-left: 4px solid transparent; }
+.maplibre-story-step[aria-current='step'] { border-left-color: var(--accent); background: #f2f5fa; }
+.maplibre-story-step h3 { font-size: 1rem; margin: 0 0 0.25rem; }
+.maplibre-story-step p { margin: 0 0 0.5rem; }
+.maplibre-story-goto { font: inherit; font-size: 0.875rem; padding: 0.25rem 0.6rem; border: 1px solid var(--accent); color: var(--accent); background: var(--paper); border-radius: 4px; cursor: pointer; }
+.scroll .maplibre-story-step { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+.scroll .maplibre-story-step:last-child { margin-bottom: 40vh; }
+.maplibre-story-control button[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 0.5rem; z-index: 10; background: var(--paper); padding: 0.25rem 0.5rem; }
+@media (max-width: 720px) {
+  main { grid-template-columns: 1fr; grid-template-rows: 50vh auto; height: auto; }
+  .map { grid-row: 1; position: sticky; top: 0; height: 50vh; }
+  .story { border-right: 0; overflow: visible; }
+}
