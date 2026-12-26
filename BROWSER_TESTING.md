@@ -2,6 +2,16 @@
 
 Run `npm install`, then `npm run demo`, and open the printed address. The demo story is synthetic (four capitals on the MapLibre demo tiles).
 
+## The legend draws each entry as the map draws it
+
+1. In a host that plays the layout (the Map Stories examples, `./tools/serve.py 8766`):
+   `story.html?story=cluj-napoca/05-vederea-cluj&s=2`: in "Layers and legend" the scan is a short cyan line, the eye an
+   orange dot (a square before).
+2. `story.html?story=cluj-napoca/16-colaborativ-cluj&s=11`: the boundary is a dashed line; `19-miros-cluj&s=1`: the
+   trees in bloom a dot, the rings a line; an area (a park, a flood zone) keeps its square.
+3. `story.html?story=cluj-napoca/21-osm-cluj-v6&s=3`: the scene's own rows come first ("My ride, October 2024" a cyan
+   line, the unpaved roads dashed), the step's film in the card on a black frame.
+
 ## The story page layout ships in the library
 
 1. The demo behaves as before (it does not use the layout).
