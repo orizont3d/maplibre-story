@@ -22,7 +22,8 @@ const place = {
   titles: { roads: { en: 'Roads' }, pois: { en: 'Shops' }, parks: { en: 'Parks' } },
 };
 const story = (step: Record<string, unknown>) => ({ steps: [step] });
-const swatches = (box: HTMLElement) => [...box.querySelectorAll('li')].map((li) => {
+type Row = { label: string | null; cls: string; style: string };
+const swatches = (box: HTMLElement): Row[] => [...box.querySelectorAll('li')].map((li) => {
   const sw = li.querySelector('.lg-sw') as HTMLElement;
   return { label: li.textContent, cls: sw?.className ?? '', style: sw?.getAttribute('style') ?? '' };
 });
@@ -30,7 +31,9 @@ const swatches = (box: HTMLElement) => [...box.querySelectorAll('li')].map((li) 
 describe('the legend symbols follow the geometry', () => {
   it('a module legend item takes its layer type: a line, a dot, a square', () => {
     const box = buildLegend(document.createElement('div'), null, player(), story({ 'x-modules': ['roads', 'pois', 'parks'] }), place, 'en');
-    const [road, shop, park] = swatches(box);
+    const rows = swatches(box);
+    expect(rows).toHaveLength(3);
+    const [road, shop, park] = rows as [Row, Row, Row];
     expect(road.cls).toContain('lg-ln');
     // its width and its dash, as the layer draws it (4 px, 2 and 1 line widths)
     expect(road.style).toContain('height:4px');
@@ -48,7 +51,9 @@ describe('the legend symbols follow the geometry', () => {
       { color: '#2171b5', label: { en: 'Flood zone' } },
     ] };
     const box = buildLegend(document.createElement('div'), null, player(), story({ 'x-modules': [], 'x-key': key }), place, 'en');
-    const [scan, eye, road, zone] = swatches(box);
+    const rows = swatches(box);
+    expect(rows).toHaveLength(4);
+    const [scan, eye, road, zone] = rows as [Row, Row, Row, Row];
     expect(scan.cls).toContain('lg-ln');
     expect(scan.style).toContain('background:#00b4d8');
     expect(eye.cls).toContain('lg-pt');
@@ -61,10 +66,12 @@ describe('the legend symbols follow the geometry', () => {
     const scene = { legend: () => [{ kind: 'title', label: 'Legend' }, { kind: 'line', label: 'My ride, October 2024', color: '#00b8d9', width: 3.5 }, { kind: 'dashed', label: 'Unpaved road', color: '#4a3f35', width: 1.8, dash: [3, 1.5] }] };
     const box = buildLegend(document.createElement('div'), null, player(), story({ 'x-modules': ['parks'] }), place, 'en', () => [], scene);
     const rows = swatches(box);
-    expect(rows[0].label).toBe('My ride, October 2024');
-    expect(rows[0].cls).toContain('lg-ln');
-    expect(rows[0].style).toContain('height:3.5px');
-    expect(rows[1].style).toContain('repeating-linear-gradient');
+    expect(rows.length).toBeGreaterThanOrEqual(2);
+    const [ride, unpaved] = rows as [Row, Row, ...Row[]];
+    expect(ride.label).toBe('My ride, October 2024');
+    expect(ride.cls).toContain('lg-ln');
+    expect(ride.style).toContain('height:3.5px');
+    expect(unpaved.style).toContain('repeating-linear-gradient');
     // the module's own items give way to the Video's words (its title is kept)
     expect(box.textContent).toContain('Parks');
     expect(rows.some((r) => r.label === 'Park')).toBe(false);
