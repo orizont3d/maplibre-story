@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - "Layers and legend" draws each entry as the map draws it: a line with a short line in its color, width and dash, a point with a dot, a ring with a ring, an area with a square. The kind comes from the entry (a legend item's `kind`, a step key's `shape`) or from the MapLibre type of the layers it names; a step key's item that takes its color from a legend item (`of: "legend:<module>:<n>"`) takes its kind too.
+- "Layers and legend" leaves out a layer's title when nothing stands under it: the step's key, or the Video's own rows, already explain the map. A step with nothing to explain still names its layers.
 
 ### Added
 
