@@ -72,8 +72,20 @@ describe('the legend symbols follow the geometry', () => {
     expect(ride.cls).toContain('lg-ln');
     expect(ride.style).toContain('height:3.5px');
     expect(unpaved.style).toContain('repeating-linear-gradient');
-    // the module's own items give way to the Video's words (its title is kept)
-    expect(box.textContent).toContain('Parks');
+    // the module's own items give way to the Video's words, and its title with them
+    expect(box.textContent).not.toContain('Parks');
     expect(rows.some((r) => r.label === 'Park')).toBe(false);
+  });
+
+  it('no title stands with nothing under it', () => {
+    const heads = (step: Record<string, unknown>, at: object = place) =>
+      [...buildLegend(document.createElement('div'), null, player(), story(step), at, 'en').querySelectorAll('.lg-head')].map((p) => p.textContent);
+    const key = { title: { en: 'The roads and their state' }, items: [{ color: '#f2b632', shape: 'line', label: { en: 'Open' } }] };
+    // the step's key explains the map: the layer's bare title is left out
+    expect(heads({ 'x-modules': ['roads'], 'x-key': key })).toEqual(['The roads and their state']);
+    // a layer with no legend of its own, beside one that has it
+    expect(heads({ 'x-modules': ['roads', 'parks'] }, { ...place, legends: { ...place.legends, parks: [] } })).toEqual(['Roads']);
+    // a step with nothing to explain still names its layers, so the box is not empty
+    expect(heads({ 'x-modules': ['roads'], 'x-effects': { legendNone: true } })).toEqual(['Roads']);
   });
 });
